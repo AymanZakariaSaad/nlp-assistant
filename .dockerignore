@@ -1,0 +1,9 @@
+venv
+.venv
+__pycache__
+*.pyc
+.git
+*.zip
+slpack.b64.txt
+README-ar.md
+CHANGES-rag.md

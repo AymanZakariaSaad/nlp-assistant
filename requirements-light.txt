@@ -1,0 +1,10 @@
+# Light version: no torch, no sentence-transformers.
+flask
+gunicorn
+chromadb
+google-genai
+
+# Keep any of these your rag.py actually imports (PDF reading, fetching pages):
+# pypdf
+# requests
+# beautifulsoup4
