@@ -1,4 +1,0 @@
-flask
-chromadb
-sentence-transformers
-google-genai
