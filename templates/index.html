@@ -1,71 +1,106 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مساعد الكلية الذكي</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>مساعد الكلية الذكي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img
+          src="{{ url_for('static', filename='logo.png') }}"
+          alt="كلية تكنولوجيا الإدارة ونظم المعلومات - جامعة بورسعيد"
+          class="brand-logo"
+        />
+      </div>
+      <div class="topbar-actions">
+        <span class="badge">مساعد اللائحة والأخبار</span>
+      </div>
+    </header>
 
-<header class="topbar">
-  <div class="brand">
-    <img src="{{ url_for('static', filename='logo.png') }}" alt="كلية تكنولوجيا الإدارة ونظم المعلومات - جامعة بورسعيد" class="brand-logo">
-  </div>
-  <div class="topbar-actions">
-    <span class="badge">مساعد اللائحة والأخبار</span>
-  </div>
-</header>
+    <main id="chat" class="chat">
+           <section id="empty" class="empty">
+        <div class="empty-mark">
+          <img src="{{ url_for('static', filename='seal.png') }}" alt="" />
+        </div>
+        <h1 class="empty-title">أهلاً بيك</h1>
+        <p class="empty-sub">
+          اسألني عن اللائحة أو أخبار الكلية، وأنا أجاوبك بالمصدر.
+        </p>
+        <div class="chips">
+          <button class="chip" data-q="إيه الأقسام العلمية في الكلية؟">
+            إيه الأقسام العلمية في الكلية؟
+          </button>
+          <button class="chip" data-q="مين عميد الكلية؟">
+            مين عميد الكلية؟
+          </button>
+          <button
+            class="chip"
+            data-q="إيه المستندات المطلوبة للتربية العسكرية؟"
+          >
+            إيه المستندات المطلوبة للتربية العسكرية؟
+          </button>
+          <button class="chip" data-q="إيه آخر أخبار الكلية؟">
+            إيه آخر أخبار الكلية؟
+          </button>
+        </div>
+      </section>
 
-<main id="chat" class="chat">
+      <div id="thread" class="thread"></div>
+    </main>
 
-  <section id="empty" class="empty">
-    <div class="empty-mark">
-      <img src="{{ url_for('static', filename='seal.png') }}" alt="">
-    </div>
-    <h1 class="empty-title">أهلاً بيك</h1>
-    <p class="empty-sub">اسألني عن اللائحة أو أخبار الكلية، وأنا أجاوبك بالمصدر.</p>
-    <div class="chips">
-      <button class="chip" data-q="إيه شروط القبول في الكلية؟">إيه شروط القبول في الكلية؟</button>
-      <button class="chip" data-q="إيه نظام الساعات المعتمدة؟">إيه نظام الساعات المعتمدة؟</button>
-      <button class="chip" data-q="إيه شروط التخرج؟">إيه شروط التخرج؟</button>
-      <button class="chip" data-q="إيه آخر أخبار الكلية؟">إيه آخر أخبار الكلية؟</button>
-    </div>
-  </section>
+    <footer class="composer-wrap">
+      <form id="form" class="composer" autocomplete="off">
+        <textarea
+          id="q"
+          rows="1"
+          placeholder="اكتب سؤالك هنا..."
+          maxlength="500"
+        ></textarea>
+        <button id="send" type="submit" aria-label="إرسال">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path
+              d="M3 11.5 21 3l-8.5 18-2.2-7.3L3 11.5z"
+              fill="currentColor"
+            />
+          </svg>
+        </button>
+      </form>
+      <p class="hint">
+        الردود مبنية على اللائحة وأخبار الكلية فقط. لو المعلومة مش موجودة، هقولك
+        مش لاقيها.
+      </p>
+    </footer>
 
-  <div id="thread" class="thread"></div>
+    <template id="tpl-user">
+      <div class="msg msg-user"><div class="bubble"></div></div>
+    </template>
 
-</main>
+    <template id="tpl-bot">
+      <div class="msg msg-bot">
+        <div class="avatar">
+          <img src="{{ url_for('static', filename='seal.png') }}" alt="" />
+        </div>
+        <div class="bot-body">
+          <div class="bubble">
+            <span class="text"></span><span class="caret"></span>
+          </div>
+          <div class="sources"></div>
+        </div>
+      </div>
+    </template>
 
-<footer class="composer-wrap">
-  <form id="form" class="composer" autocomplete="off">
-    <textarea id="q" rows="1" placeholder="اكتب سؤالك هنا..." maxlength="500"></textarea>
-    <button id="send" type="submit" aria-label="إرسال">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-        <path d="M3 11.5 21 3l-8.5 18-2.2-7.3L3 11.5z" fill="currentColor"/>
-      </svg>
-    </button>
-  </form>
-  <p class="hint">الردود مبنية على اللائحة وأخبار الكلية فقط. لو المعلومة مش موجودة، هقولك مش لاقيها.</p>
-</footer>
-
-<template id="tpl-user">
-  <div class="msg msg-user"><div class="bubble"></div></div>
-</template>
-
-<template id="tpl-bot">
-  <div class="msg msg-bot">
-    <div class="avatar"><img src="{{ url_for('static', filename='seal.png') }}" alt=""></div>
-    <div class="bot-body">
-      <div class="bubble"><span class="text"></span><span class="caret"></span></div>
-      <div class="sources"></div>
-    </div>
-  </div>
-</template>
-
-<script src="{{ url_for('static', filename='app.js') }}"></script>
-</body>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
 </html>
