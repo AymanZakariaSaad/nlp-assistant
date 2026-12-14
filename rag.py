@@ -1,9 +1,4 @@
-"""RAG للائحة وأخبار الجامعة.
-تشغيل:
-  pip install -r requirements-light.txt
-  python rag.py build            # يبني قاعدة المتجهات (مرة واحدة)
-  python rag.py ask "ما شروط القبول؟"
-"""
+
 import json, os, re, sys
 import chromadb
 import embeddings
@@ -15,7 +10,7 @@ CHUNK_CHARS, OVERLAP = 900, 150
 TOP_K = 8
 
 def normalize_ar(t):
-    t = re.sub(r"[\u064B-\u0652\u0640]", "", t)          # تشكيل وتطويل
+    t = re.sub(r"[\u064B-\u0652\u0640]", "", t)         
     t = re.sub("[إأآ]", "ا", t)
     return re.sub(r"\s+", " ", t).strip()
 
