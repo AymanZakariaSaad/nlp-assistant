@@ -1,10 +1,4 @@
-"""واجهة الويب لمساعد الكلية الذكي.
 
-التشغيل:
-    pip install -r requirements-ui.txt
-    python app.py
-ثم افتح http://127.0.0.1:5000
-"""
 import os
 from flask import Flask, request, jsonify, render_template
 
